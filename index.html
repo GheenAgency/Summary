@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخص الخدمة والباقات — منصة التعلّم الرقمية المُدارة | غين الرقمية</title>
+
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/RCKLxc5q/logo-gold.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            gold: '#D4A85A', goldLight: '#E8C989', goldDark: '#B28741',
+                            teal: '#F5F5F3', tealDark: '#062825', bgColor: '#F5F5F3',
+                            lightBeige: '#E6DFD5', white: '#FFFFFF', green: '#25D366',
+                            ok: '#1E7A5A', warn: '#B28741', alert: '#9C4A3C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F5F5F3; }
+        ::-webkit-scrollbar-thumb { background: #E6DFD5; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4A85A; }
+
+        body { font-weight: 400; }
+        h1, h2, h3, h4 { font-weight: 600; color: #062825; }
+        i { opacity: 0.9; }
+
+        .card-hover { transition: all .35s cubic-bezier(.4,0,.2,1); }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px -8px rgba(6,40,37,.10);
+            border-color: rgba(212,168,90,.45);
+        }
+
+        @keyframes fadeInUp { from { opacity:0; transform: translateY(18px);} to {opacity:1; transform:none;} }
+        .animate-fade-in { animation: fadeInUp .7s ease-out forwards; }
+
+        .seq-num { font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1; }
+        .ltr-num { direction: ltr; unicode-bidi: embed; display: inline-block; }
+        .pill { font-size: 10px; padding: 3px 9px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+
+        table { border-collapse: separate; border-spacing: 0; }
+
+        /* قائمة التحقق */
+        .check-item { transition: all .2s ease; }
+        .check-item input { accent-color: #062825; width: 17px; height: 17px; cursor: pointer; flex-shrink: 0; }
+        .check-item input:checked ~ .check-label { text-decoration: line-through; opacity: .45; }
+        .check-item:has(input:checked) { background: #F5F5F3; border-color: #E6DFD5; }
+
+        .bar-track { background: #E6DFD5; border-radius: 999px; overflow: hidden; height: 10px; }
+        .bar-fill { background: #D4A85A; height: 100%; border-radius: 999px; transition: width .4s ease; }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in, .card-hover, .bar-fill { animation: none; transition: none; }
+        }
+        :focus-visible { outline: 2px solid #D4A85A; outline-offset: 3px; border-radius: 6px; }
+    </style>
+</head>
+
+<body class="bg-brand-bgColor text-brand-tealDark font-sans antialiased selection:bg-brand-gold/20 min-h-screen">
+
+    <main class="max-w-5xl mx-auto px-4 md:px-6 py-10 space-y-10">
+
+        <!-- ============ الترويسة ============ -->
+        <header class="flex flex-col items-center text-center space-y-5 border-b border-brand-lightBeige pb-8 animate-fade-in">
+            <div class="bg-brand-white p-4 rounded-2xl border border-brand-lightBeige shadow-sm">
+                <img src="https://i.postimg.cc/RCKLxc5q/logo-gold.png" alt="شعار غين الرقمية" class="h-14 w-auto object-contain">
+            </div>
+            <span class="bg-brand-gold/10 text-brand-goldDark border border-brand-gold/20 text-xs px-4 py-1.5 rounded-full font-semibold">
+                ملخص الخدمة والباقات — صفحة واحدة
+            </span>
+            <h1 class="text-2xl md:text-4xl leading-[1.5]">
+                منصة تعلّم رقمية <span class="text-brand-gold">مُدارة</span><br>
+                متوافقة مع المركز الوطني للتعليم الإلكتروني
+            </h1>
+            <p class="text-sm text-brand-tealDark/70 max-w-2xl leading-loose">
+                لا نبيع برنامجًا فقط. نسلّم منظومة تعمل: منصة تدريب + امتثال وطني + تكامل + أمان +
+                تشغيل + تقارير + دعم — مملوكة لكم بالكامل.
+            </p>
+
+            <button onclick="window.print()" class="no-print bg-brand-tealDark text-white px-6 py-2.5 rounded-xl text-xs font-semibold hover:bg-brand-tealDark/90 transition-colors flex items-center gap-2">
+                <i class="fas fa-print"></i> طباعة أو حفظ PDF
+            </button>
+        </header>
+
+        <!-- ============ العناوين الرئيسية ============ -->
+        <section class="space-y-5">
+            <div class="text-center">
+                <h2 class="text-xl mb-1.5">ما الذي تحصلون عليه — ثمانية عناوين</h2>
+                <p class="text-xs text-brand-tealDark/60">كل عنوان في سطرين، دون تفاصيل تقنية</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-brand-white border-2 border-brand-gold/40 rounded-2xl p-5 space-y-2">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-gold/10 w-10 h-10 rounded-xl border border-brand-gold/20 text-brand-goldDark flex items-center justify-center shrink-0">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-sm">الامتثال الوطني — أهم بند</h3>
+                    </div>
+                    <p class="text-xs text-brand-tealDark/70 leading-loose">
+                        رفع نشاط كل متدرّب تلقائيًا للمركز الوطني بالصيغة المعتمدة، حتى التشغيل الفعلي.
+                        هذا ما يتوقّف عليه اعتمادكم — ولا تقدّمه المنصات الجاهزة.
+                    </p>
+                </div>
+
+                <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5 space-y-2 card-hover">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-gold/10 w-10 h-10 rounded-xl border border-brand-gold/20 text-brand-goldDark flex items-center justify-center shrink-0">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-sm">منصة تدريب كاملة</h3>
+                    </div>
+                    <p class="text-xs text-brand-tealDark/70 leading-loose">
+                        مقررات، مناهج، فيديو، اختبارات، واجبات، حضور، وشهادات قابلة للتحقق برقم تسلسلي.
+                    </p>
+                </div>
+
+                <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5 space-y-2 card-hover">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-gold/10 w-10 h-10 rounded-xl border border-brand-gold/20 text-brand-goldDark flex items-center justify-center shrink-0">
+                            <i class="fas fa-table-columns"></i>
+                        </div>
+                        <h3 class="text-sm">ثلاث لوحات تحكم</h3>
+                    </div>
+                    <p class="text-xs text-brand-tealDark/70 leading-loose">
+                        لوحة للمتدرّب، لوحة للمدرّب، ولوحة للإدارة — كل دور يرى ما يخصّه فقط، بصلاحيات معزولة.
+                    </p>
+                </div>
+
+                <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5 space-y-2 card-hover">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-gold/10 w-10 h-10 rounded-xl border border-brand-gold/20 text-brand-goldDark flex items-center justify-center shrink-0">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3 class="text-sm">عربية أولًا — لا ترجمة</h3>
+                    </div>
+                    <p class="text-xs text-brand-tealDark/70 leading-loose">
+                        واجهة مبنية من اليمين إلى اليسار بالتصميم، مع إنجليزية اختيارية لكل مستخدم على حدة.
+                    </p>
+                </div>
+
+                <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5 space-y-2 card-hover">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-gold/10 w-10 h-10 rounded-xl border border-brand-gold/20 text-brand-goldDark flex items-center justify-center shrink-0">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h3 class="text-sm">ملكية كاملة</h3>
+                    </div>
+                    <p class="text-xs text-brand-tealDark/70 leading-loose">
+                        المنصة وبياناتها ملك لكم على نطاقكم وخادمكم. لا رخصة سنوية ولا رسوم لكل مستخدم.
+                    </p>
+                </div>
+
+                <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5 space-y-2 card-hover">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-gold/10 w-10 h-10 rounded-xl border border-brand-gold/20 text-brand-goldDark flex items-center justify-center shrink-0">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3 class="text-sm">أمان وتشغيل</h3>
+                    </div>
+                    <p class="text-xs text-brand-tealDark/70 leading-loose">
+                        صلاحيات دقيقة، نسخ احتياطي، تحديثات أمنية، ومراقبة لاستمرار الرفع الوطني دون انقطاع.
+                    </p>
+                </div>
+
+                <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5 space-y-2 card-hover">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-gold/10 w-10 h-10 rounded-xl border border-brand-gold/20 text-brand-goldDark flex items-center justify-center shrink-0">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3 class="text-sm">تقارير تُقرأ وتُصدَّر</h3>
+                    </div>
+                    <p class="text-xs text-brand-tealDark/70 leading-loose">
+                        نسب الإكمال، التسجيلات، أداء المدربين، وحالة الرفع الوطني — في شاشة واحدة قابلة للتصدير.
+                    </p>
+                </div>
+
+                <div class="bg-brand-white border-2 border-brand-ok/35 rounded-2xl p-5 space-y-2">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-ok/10 w-10 h-10 rounded-xl border border-brand-ok/25 text-brand-ok flex items-center justify-center shrink-0">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3 class="text-sm">تسليم مع تدريب — هديّة</h3>
+                    </div>
+                    <p class="text-xs text-brand-tealDark/70 leading-loose">
+                        دليل استخدام عربي كامل + جلسة تدريب لفريقكم + جلسة نقاش بعد التشغيل.
+                        <strong class="text-brand-ok">مجانًا في كل الباقات.</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ الباقات الثلاث ============ -->
+        <section class="space-y-5">
+            <div class="text-center">
+                <h2 class="text-xl mb-1.5">الباقات الثلاث</h2>
+                <p class="text-xs text-brand-tealDark/60">اختر الباقة حسب ما هو موجود لديك اليوم</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- الباقة 1 -->
+                <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-6 space-y-5 card-hover flex flex-col">
+                    <div class="space-y-2">
+                        <span class="pill bg-brand-lightBeige text-brand-tealDark/70">الباقة الأولى</span>
+                        <h3 class="text-base">الربط الوطني فقط</h3>
+                        <p class="text-[11px] text-brand-tealDark/60 leading-relaxed">
+                            لديكم منصة تدريب تعمل، وتحتاجون الامتثال فقط
+                        </p>
+                    </div>
+
+                    <div class="bg-brand-teal border border-brand-lightBeige rounded-xl p-4">
+                        <p class="text-3xl font-bold seq-num text-brand-tealDark">
+                            <span class="ltr-num">7,500</span>
+                            <span class="text-xs font-normal text-brand-tealDark/55">ر.س</span>
+                        </p>
+                        <p class="text-[10px] text-brand-tealDark/50 mt-1">غير شامل ضريبة القيمة المضافة</p>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-brand-white border border-brand-lightBeige rounded-lg p-2.5">
+                        <i class="fas fa-clock text-brand-goldDark text-xs"></i>
+                        <p class="text-[11px] font-semibold">التسليم خلال <span class="ltr-num">3 – 4</span> أسابيع</p>
+                    </div>
+
+                    <ul class="text-[11px] text-brand-tealDark/80 space-y-2 leading-relaxed flex-1">
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> تدقيق النظام الحالي</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> ربط أحداث التعلّم بالمركز الوطني</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> معالجة هوية المتدرّب ورمز المقرر</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> شاشة مراقبة الرفع وإعادة المحاولة</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> رحلة التحقق حتى الإنتاج</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> دليل استخدام + جلستا تدريب</li>
+                    </ul>
+
+                    <div class="bg-brand-warn/[0.08] border border-brand-warn/25 rounded-lg p-2.5">
+                        <p class="text-[10.5px] text-brand-tealDark/80 leading-relaxed">
+                            يسبقها تدقيق فني بـ <span class="ltr-num font-bold">2,500</span> ر.س —
+                            تُخصم من قيمة الباقة عند التعاقد
+                        </p>
+                    </div>
+                </div>
+
+                <!-- الباقة 2 -->
+                <div class="bg-brand-white border-2 border-brand-gold/45 rounded-2xl p-6 space-y-5 flex flex-col relative overflow-hidden">
+                    <div class="absolute top-0 left-0 bg-brand-gold text-brand-tealDark text-[10px] font-bold px-4 py-1 rounded-bl-xl">
+                        الأنسب لأغلب الجهات
+                    </div>
+                    <div class="space-y-2 pt-4">
+                        <span class="pill bg-brand-gold/20 text-brand-goldDark">الباقة الثانية</span>
+                        <h3 class="text-base">منصة التدريب + الربط</h3>
+                        <p class="text-[11px] text-brand-tealDark/60 leading-relaxed">
+                            لديكم موقع تعريفي، وتحتاجون منصة تدريب حقيقية
+                        </p>
+                    </div>
+
+                    <div class="bg-brand-tealDark rounded-xl p-4">
+                        <p class="text-3xl font-bold seq-num text-brand-gold">
+                            <span class="ltr-num">15,000</span>
+                            <span class="text-xs font-normal text-white/55">ر.س</span>
+                        </p>
+                        <p class="text-[10px] text-white/45 mt-1">غير شامل ضريبة القيمة المضافة</p>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-brand-gold/[0.08] border border-brand-gold/30 rounded-lg p-2.5">
+                        <i class="fas fa-clock text-brand-goldDark text-xs"></i>
+                        <p class="text-[11px] font-semibold">التسليم خلال <span class="ltr-num">6 – 8</span> أسابيع</p>
+                    </div>
+
+                    <ul class="text-[11px] text-brand-tealDark/80 space-y-2 leading-relaxed flex-1">
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> كل ما في الباقة الأولى</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> حسابات وأدوار وصلاحيات</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> ثلاث لوحات: متدرّب، مدرّب، إدارة</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> مقررات ومناهج ودروس فيديو</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> اختبارات وواجبات وحضور</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> شهادات بتحقق عام</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> واجهة عربية RTL كاملة</li>
+                        <li class="flex gap-2 text-brand-tealDark/45"><i class="fas fa-minus text-[10px] mt-1 shrink-0"></i> بدون بيع ودفع إلكتروني</li>
+                    </ul>
+                </div>
+
+                <!-- الباقة 3 -->
+                <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-6 space-y-5 card-hover flex flex-col">
+                    <div class="space-y-2">
+                        <span class="pill bg-brand-lightBeige text-brand-tealDark/70">الباقة الثالثة</span>
+                        <h3 class="text-base">المنظومة الكاملة</h3>
+                        <p class="text-[11px] text-brand-tealDark/60 leading-relaxed">
+                            تبدأون من الصفر، أو تبيعون دوراتكم أونلاين
+                        </p>
+                    </div>
+
+                    <div class="bg-brand-teal border border-brand-lightBeige rounded-xl p-4">
+                        <p class="text-3xl font-bold seq-num text-brand-tealDark">
+                            <span class="ltr-num">30,000</span>
+                            <span class="text-xs font-normal text-brand-tealDark/55">ر.س</span>
+                        </p>
+                        <p class="text-[10px] text-brand-tealDark/50 mt-1">غير شامل ضريبة القيمة المضافة</p>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-brand-white border border-brand-lightBeige rounded-lg p-2.5">
+                        <i class="fas fa-clock text-brand-goldDark text-xs"></i>
+                        <p class="text-[11px] font-semibold">التسليم خلال <span class="ltr-num">10 – 12</span> أسبوعًا</p>
+                    </div>
+
+                    <ul class="text-[11px] text-brand-tealDark/80 space-y-2 leading-relaxed flex-1">
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> كل ما في الباقة الثانية</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> بيع المقررات والدفع الإلكتروني</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> تسجيل تلقائي بعد الشراء وإيصالات</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> الاسترجاع وإدارة الاشتراكات</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> إشعارات ومراسلات وتذكير جلسات</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> طلبات انضمام المدربين واعتمادها</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[10px] mt-1 shrink-0"></i> تقارير الإيرادات والإكمال</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5">
+                <p class="text-[11px] text-brand-tealDark/75 leading-loose">
+                    <i class="fas fa-circle-info text-brand-gold ml-1"></i>
+                    <strong>التقنية خلف الكواليس.</strong> نحدّد الأساس التقني المناسب لحجمكم ومتطلباتكم
+                    ونوضّحه في العقد. ما يهمّكم هو النتيجة: منصة تعمل، متوافقة، ومملوكة لكم.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============ الجدول الزمني ============ -->
+        <section class="space-y-5">
+            <div class="text-center">
+                <h2 class="text-xl mb-1.5">الجدول الزمني — متى تنتهي كل باقة</h2>
+                <p class="text-xs text-brand-tealDark/60">مدّة التنفيذ من طرفنا، ومدّة التحقق الوطني من طرف الجهة</p>
+            </div>
+
+            <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5 md:p-6 space-y-6">
+                <!-- مقياس الأسابيع -->
+                <div class="flex items-center gap-3 pb-2 border-b border-brand-lightBeige">
+                    <div class="w-24 shrink-0"></div>
+                    <div class="flex-1 grid grid-cols-12 text-[9.5px] text-brand-tealDark/45 text-center">
+                        <span>١</span><span>٢</span><span>٣</span><span>٤</span><span>٥</span><span>٦</span>
+                        <span>٧</span><span>٨</span><span>٩</span><span>١٠</span><span>١١</span><span>١٢</span>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-24 shrink-0">
+                            <p class="text-[11px] font-bold">الباقة 1</p>
+                            <p class="text-[9.5px] text-brand-tealDark/50"><span class="ltr-num">3–4</span> أسابيع</p>
+                        </div>
+                        <div class="flex-1 bar-track flex">
+                            <div style="width:25%; background:#D4A85A" title="تنفيذ"></div>
+                            <div style="width:8%; background:#B28741" title="اختبار"></div>
+                            <div style="width:8%; background:#1E7A5A" title="تحقق وطني"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-24 shrink-0">
+                            <p class="text-[11px] font-bold text-brand-goldDark">الباقة 2</p>
+                            <p class="text-[9.5px] text-brand-tealDark/50"><span class="ltr-num">6–8</span> أسابيع</p>
+                        </div>
+                        <div class="flex-1 bar-track flex">
+                            <div style="width:50%; background:#D4A85A"></div>
+                            <div style="width:8%; background:#B28741"></div>
+                            <div style="width:8%; background:#1E7A5A"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-24 shrink-0">
+                            <p class="text-[11px] font-bold">الباقة 3</p>
+                            <p class="text-[9.5px] text-brand-tealDark/50"><span class="ltr-num">10–12</span> أسبوعًا</p>
+                        </div>
+                        <div class="flex-1 bar-track flex">
+                            <div style="width:75%; background:#D4A85A"></div>
+                            <div style="width:8%; background:#B28741"></div>
+                            <div style="width:8%; background:#1E7A5A"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4 pt-3 border-t border-brand-lightBeige">
+                    <span class="flex items-center gap-1.5 text-[10.5px]"><span class="w-3 h-3 rounded" style="background:#D4A85A"></span> بناء وتطوير</span>
+                    <span class="flex items-center gap-1.5 text-[10.5px]"><span class="w-3 h-3 rounded" style="background:#B28741"></span> اختبار ومراجعة معكم</span>
+                    <span class="flex items-center gap-1.5 text-[10.5px]"><span class="w-3 h-3 rounded" style="background:#1E7A5A"></span> رفع ملف التحقق للمركز الوطني</span>
+                </div>
+            </div>
+
+            <!-- مراحل الباقة الثالثة -->
+            <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5 md:p-6 space-y-4">
+                <h3 class="text-sm">مراحل العمل — كل مرحلة تُسلَّم عاملة لا كمستند</h3>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                    <div class="bg-brand-teal border border-brand-lightBeige rounded-xl p-3.5 space-y-1.5">
+                        <span class="seq-num text-2xl font-extrabold text-brand-lightBeige block">١</span>
+                        <p class="text-[11px] font-bold">الأساس</p>
+                        <p class="text-[10px] text-brand-tealDark/60 leading-relaxed">حسابات، أدوار، لوحات، تعريب</p>
+                        <p class="text-[9.5px] text-brand-goldDark font-semibold">أسبوعان</p>
+                    </div>
+                    <div class="bg-brand-teal border border-brand-lightBeige rounded-xl p-3.5 space-y-1.5">
+                        <span class="seq-num text-2xl font-extrabold text-brand-lightBeige block">٢</span>
+                        <p class="text-[11px] font-bold">التدريب</p>
+                        <p class="text-[10px] text-brand-tealDark/60 leading-relaxed">مقررات، فيديو، اختبارات، شهادات</p>
+                        <p class="text-[9.5px] text-brand-goldDark font-semibold"><span class="ltr-num">3–4</span> أسابيع</p>
+                    </div>
+                    <div class="bg-brand-teal border border-brand-lightBeige rounded-xl p-3.5 space-y-1.5">
+                        <span class="seq-num text-2xl font-extrabold text-brand-lightBeige block">٣</span>
+                        <p class="text-[11px] font-bold">البيع والدفع</p>
+                        <p class="text-[10px] text-brand-tealDark/60 leading-relaxed">تسعير، دفع، تسجيل، إيصالات</p>
+                        <p class="text-[9.5px] text-brand-goldDark font-semibold">أسبوعان</p>
+                    </div>
+                    <div class="bg-brand-white border-2 border-brand-gold/40 rounded-xl p-3.5 space-y-1.5">
+                        <span class="seq-num text-2xl font-extrabold text-brand-gold/35 block">٤</span>
+                        <p class="text-[11px] font-bold text-brand-goldDark">الامتثال</p>
+                        <p class="text-[10px] text-brand-tealDark/60 leading-relaxed">الرفع الوطني والتحقق والإنتاج</p>
+                        <p class="text-[9.5px] text-brand-goldDark font-semibold"><span class="ltr-num">2–3</span> أسابيع</p>
+                    </div>
+                    <div class="bg-brand-teal border border-brand-ok/30 rounded-xl p-3.5 space-y-1.5">
+                        <span class="seq-num text-2xl font-extrabold text-brand-ok/25 block">٥</span>
+                        <p class="text-[11px] font-bold text-brand-ok">التسليم</p>
+                        <p class="text-[10px] text-brand-tealDark/60 leading-relaxed">توثيق وتدريب فريقكم</p>
+                        <p class="text-[9.5px] text-brand-goldDark font-semibold">أسبوع</p>
+                    </div>
+                </div>
+
+                <div class="bg-brand-warn/[0.08] border border-brand-warn/25 rounded-xl p-4">
+                    <p class="text-[11px] text-brand-tealDark/85 leading-loose">
+                        <i class="fas fa-triangle-exclamation text-brand-warn ml-1"></i>
+                        <strong>ملاحظة صريحة عن المدد:</strong> المدد أعلاه تخصّ عملنا نحن. أما ردّ المركز الوطني
+                        على ملف التحقق فليس تحت سيطرة أي طرف، وقد يستغرق دورات مراسلة إضافية.
+                        نلتزم بجاهزية المنصة للرفع في التاريخ المتفق عليه — لا بتاريخ موافقة الجهة.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ قائمة التحقق ============ -->
+        <section class="space-y-5">
+            <div class="text-center">
+                <h2 class="text-xl mb-1.5">قائمة التحقق قبل البدء</h2>
+                <p class="text-xs text-brand-tealDark/60">
+                    راجعوها معنا في الاجتماع الأول. كل بند مكتمل يعني أسبوعًا أقل في المشروع
+                </p>
+            </div>
+
+            <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5 md:p-6 space-y-5">
+                <div class="flex items-center justify-between gap-4 pb-4 border-b border-brand-lightBeige">
+                    <div>
+                        <p class="text-sm font-bold">جاهزيتكم للانطلاق</p>
+                        <p class="text-[10.5px] text-brand-tealDark/55">أشّر على ما هو متوفّر لديكم الآن</p>
+                    </div>
+                    <div class="text-left shrink-0">
+                        <p class="text-2xl font-bold seq-num text-brand-goldDark">
+                            <span class="ltr-num" id="ckCount">0</span><span class="text-sm text-brand-tealDark/40">/<span class="ltr-num" id="ckTotal">12</span></span>
+                        </p>
+                        <p class="text-[10px] text-brand-tealDark/50" id="ckLabel">لم نبدأ بعد</p>
+                    </div>
+                </div>
+
+                <div class="bar-track"><div class="bar-fill" id="ckBar" style="width:0%"></div></div>
+
+                <!-- إلزامي -->
+                <div class="space-y-2.5">
+                    <p class="text-xs font-bold flex items-center gap-2">
+                        <span class="w-1.5 h-4 bg-brand-alert rounded-full block"></span> إلزامي — لا يبدأ المشروع بدونها
+                    </p>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">السجل التجاري والترخيص التدريبي ساريان</span>
+                            <span class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">التسجيل لدى المركز الوطني لا يقبل إلا من الكيان المرخَّص نفسه</span>
+                        </span>
+                    </label>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">حساب لدى المركز الوطني — أو استعداد لفتحه</span>
+                            <span class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">نجهّز نحن كل المتطلبات ونصوغ المراسلات، والتقديم يتم باسمكم</span>
+                        </span>
+                    </label>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">خادم مخصّص بعنوان ثابت</span>
+                            <span class="text-[10.5px] text-brand-alert leading-relaxed">الاستضافة المشتركة تُوقف الرفع فجأة — وهذه تكلفة شهرية عليكم، نرفعها الآن لا لاحقًا</span>
+                        </span>
+                    </label>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">اسم نطاق باسم الجهة</span>
+                            <span class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">المنصة تعمل على نطاقكم أنتم، وملكيته تبقى لكم</span>
+                        </span>
+                    </label>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">صاحب قرار واحد متفرّغ للمراجعة</span>
+                            <span class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">تعدّد المعتمدين هو السبب الأول لتأخّر المشاريع</span>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- المحتوى -->
+                <div class="space-y-2.5">
+                    <p class="text-xs font-bold flex items-center gap-2">
+                        <span class="w-1.5 h-4 bg-brand-gold rounded-full block"></span> المحتوى التدريبي — مسؤوليتكم
+                    </p>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">قائمة المقررات وخطتها</span>
+                            <span class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">أسماء المقررات، الأقسام، وعدد الدروس في كل قسم</span>
+                        </span>
+                    </label>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">مقاطع الفيديو والمواد جاهزة</span>
+                            <span class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">لا إطلاق بلا محتوى، مهما كانت المنصة جاهزة</span>
+                        </span>
+                    </label>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">بنك أسئلة الاختبارات</span>
+                            <span class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">الأسئلة والإجابات ودرجة النجاح لكل مقرر</span>
+                        </span>
+                    </label>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">الهوية البصرية وقالب الشهادة</span>
+                            <span class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">الشعار والألوان، وصيغة الشهادة المعتمدة لديكم</span>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- تشغيلي -->
+                <div class="space-y-2.5">
+                    <p class="text-xs font-bold flex items-center gap-2">
+                        <span class="w-1.5 h-4 bg-brand-ok rounded-full block"></span> تشغيلي — يمكن استكماله أثناء العمل
+                    </p>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">قائمة المدربين وبياناتهم</span>
+                            <span class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">لإنشاء حساباتهم وربط مقرراتهم</span>
+                        </span>
+                    </label>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">بيانات المتدربين الحالية للترحيل</span>
+                            <span class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">إن وُجدت — نراجع شكلها قبل تقدير جهد الترحيل</span>
+                        </span>
+                    </label>
+                    <label class="check-item flex items-start gap-3 bg-brand-white border border-brand-lightBeige rounded-xl p-3.5 cursor-pointer">
+                        <input type="checkbox" class="ck mt-0.5">
+                        <span class="check-label">
+                            <span class="text-xs font-semibold block">حساب بوابة دفع <span class="text-brand-tealDark/50 font-normal">(الباقة الثالثة فقط)</span></span>
+                            <span class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">حساب التاجر ورسومه على الجهة</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div id="ckDone" class="hidden bg-brand-ok/[0.08] border border-brand-ok/30 rounded-xl p-4">
+                    <p class="text-xs text-brand-tealDark/85 leading-relaxed">
+                        <i class="fas fa-circle-check text-brand-ok ml-1"></i>
+                        <strong>جاهزون تمامًا.</strong> بهذه القائمة مكتملة، يبدأ المشروع فورًا وبأقصر مدّة ممكنة.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ باقات الدعم الشهرية ============ -->
+        <section class="space-y-5">
+            <div class="text-center">
+                <h2 class="text-xl mb-1.5">باقات الدعم الشهرية — اختيارية</h2>
+                <p class="text-xs text-brand-tealDark/60">
+                    تبدأ بعد التسليم. تُشترى منفصلة عن سعر الباقة، ولها مستوى خدمة محدّد
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5 space-y-4 card-hover">
+                    <div>
+                        <p class="text-xs font-bold">Basic</p>
+                        <p class="text-2xl font-bold seq-num mt-1"><span class="ltr-num">1,800</span>
+                            <span class="text-[11px] font-normal text-brand-tealDark/50">ر.س / شهر</span></p>
+                    </div>
+                    <ul class="text-[11px] text-brand-tealDark/75 space-y-1.5">
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> مراقبة الرفع الوطني</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> نسخ احتياطي</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> تحديثات النظام</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> فحوصات أمنية</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> <span class="ltr-num">4</span> ساعات دعم</li>
+                    </ul>
+                </div>
+
+                <div class="bg-brand-white border-2 border-brand-gold/45 rounded-2xl p-5 space-y-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 bg-brand-gold text-brand-tealDark text-[9.5px] font-bold px-3 py-0.5 rounded-bl-lg">الأكثر ملاءمة</div>
+                    <div class="pt-3">
+                        <p class="text-xs font-bold">Business</p>
+                        <p class="text-2xl font-bold seq-num mt-1 text-brand-goldDark"><span class="ltr-num">3,000</span>
+                            <span class="text-[11px] font-normal text-brand-tealDark/50">ر.س / شهر</span></p>
+                    </div>
+                    <ul class="text-[11px] text-brand-tealDark/75 space-y-1.5">
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> كل ما في Basic</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> <span class="ltr-num">8</span> ساعات دعم</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> أولوية في معالجة الأعطال</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> تقرير شهري</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> مراقبة الأداء</li>
+                    </ul>
+                </div>
+
+                <div class="bg-brand-white border border-brand-lightBeige rounded-2xl p-5 space-y-4 card-hover">
+                    <div>
+                        <p class="text-xs font-bold">Premium</p>
+                        <p class="text-2xl font-bold seq-num mt-1"><span class="ltr-num">4,500</span>
+                            <span class="text-[11px] font-normal text-brand-tealDark/50">ر.س / شهر</span></p>
+                    </div>
+                    <ul class="text-[11px] text-brand-tealDark/75 space-y-1.5">
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> كل ما في Business</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> <span class="ltr-num">15</span> ساعة دعم</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> دعم ذو أولوية قصوى</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> زمن استجابة أسرع</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-brand-ok text-[9px] mt-1"></i> مراجعة أمنية دورية</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-brand-tealDark rounded-2xl p-5">
+                <p class="text-[11px] text-white/80 leading-loose">
+                    <i class="fas fa-satellite-dish text-brand-gold ml-1"></i>
+                    <strong class="text-brand-goldLight">لماذا الدعم ليس رفاهية هنا؟</strong>
+                    توقّف الرفع الوطني حدث صامت — لا يظهر للمتدرّب ولا في أي تقرير مالي.
+                    بلا مراقبة، لن تعرفوا أنه توقّف إلا حين يُسأل عن اعتمادكم.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============ ما لا يشمله السعر ============ -->
+        <section class="space-y-5">
+            <div class="text-center">
+                <h2 class="text-xl mb-1.5">ما لا يشمله السعر</h2>
+                <p class="text-xs text-brand-tealDark/60">نذكرها الآن حتى لا تظهر لاحقًا كمفاجأة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="bg-brand-white border border-brand-lightBeige rounded-xl p-4 space-y-1.5">
+                    <i class="fas fa-server text-brand-goldDark text-sm"></i>
+                    <p class="text-xs font-bold">الاستضافة والخادم المخصّص</p>
+                    <p class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">تكلفة شهرية باسم الجهة</p>
+                </div>
+                <div class="bg-brand-white border border-brand-lightBeige rounded-xl p-4 space-y-1.5">
+                    <i class="fas fa-envelope text-brand-goldDark text-sm"></i>
+                    <p class="text-xs font-bold">خدمة البريد التشغيلي</p>
+                    <p class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">لازمة لرسائل التسجيل والتنبيهات</p>
+                </div>
+                <div class="bg-brand-white border border-brand-lightBeige rounded-xl p-4 space-y-1.5">
+                    <i class="fas fa-video text-brand-goldDark text-sm"></i>
+                    <p class="text-xs font-bold">إنتاج المحتوى التدريبي</p>
+                    <p class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">التصوير والمونتاج وإعداد الأسئلة</p>
+                </div>
+                <div class="bg-brand-white border border-brand-lightBeige rounded-xl p-4 space-y-1.5">
+                    <i class="fas fa-credit-card text-brand-goldDark text-sm"></i>
+                    <p class="text-xs font-bold">رسوم بوابة الدفع</p>
+                    <p class="text-[10.5px] text-brand-tealDark/60 leading-relaxed">حساب التاجر ونسب العمليات</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ خطوات البدء ============ -->
+        <section class="bg-brand-tealDark rounded-2xl p-7 md:p-10 space-y-6 relative overflow-hidden">
+            <div class="absolute -bottom-14 -right-8 text-brand-gold/[0.06] text-[12rem] leading-none pointer-events-none">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <div class="relative z-10 space-y-6">
+                <div class="text-center space-y-2">
+                    <h2 class="text-white text-xl md:text-2xl">كيف نبدأ — ثلاث خطوات</h2>
+                    <p class="text-xs text-white/55">لا نطلب التزامًا قبل أن نفهم وضعكم بدقّة</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white/[0.07] border border-white/10 rounded-xl p-5 space-y-2">
+                        <span class="seq-num text-3xl font-extrabold text-brand-gold/30 block">١</span>
+                        <p class="text-sm font-bold text-white">اجتماع تعريفي</p>
+                        <p class="text-[11px] text-white/65 leading-relaxed">
+                            نصف ساعة نفهم فيها وضع الاعتماد والاستضافة والمحتوى — بلا تكلفة.
+                        </p>
+                    </div>
+                    <div class="bg-white/[0.07] border border-white/10 rounded-xl p-5 space-y-2">
+                        <span class="seq-num text-3xl font-extrabold text-brand-gold/30 block">٢</span>
+                        <p class="text-sm font-bold text-white">تحديد الباقة والجدول</p>
+                        <p class="text-[11px] text-white/65 leading-relaxed">
+                            نوصي بباقة واحدة ونشرح سببها، مع جدول زمني مكتوب ومراحل واضحة.
+                        </p>
+                    </div>
+                    <div class="bg-white/[0.07] border border-white/10 rounded-xl p-5 space-y-2">
+                        <span class="seq-num text-3xl font-extrabold text-brand-gold/30 block">٣</span>
+                        <p class="text-sm font-bold text-white">التعاقد والانطلاق</p>
+                        <p class="text-[11px] text-white/65 leading-relaxed">
+                            عقد يحدّد النطاق والمدد والمسؤوليات، ثم تبدأ المرحلة الأولى مباشرة.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 pt-1 no-print">
+                    <a href="https://wa.me/966537771898" target="_blank" rel="noopener"
+                        class="bg-brand-gold text-brand-tealDark px-7 py-3 rounded-xl text-xs font-bold hover:bg-brand-goldLight transition-colors flex items-center gap-2">
+                        <i class="fab fa-whatsapp"></i> احجز الاجتماع التعريفي
+                    </a>
+                    <a href="mailto:gheenunited@gheene.com"
+                        class="bg-white/10 text-white border border-white/20 px-7 py-3 rounded-xl text-xs font-bold hover:bg-white/15 transition-colors flex items-center gap-2">
+                        <i class="fas fa-envelope"></i> راسلنا
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ التذييل ============ -->
+        <footer class="bg-brand-white border border-brand-lightBeige rounded-2xl p-6 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs border-b border-brand-lightBeige pb-5">
+                <div class="space-y-1.5">
+                    <h5 class="text-sm font-bold mb-2 flex items-center gap-2"><i class="fas fa-phone-alt text-brand-gold"></i> تواصلوا معنا</h5>
+                    <p class="text-brand-tealDark/80 flex items-center gap-2">
+                        <i class="fab fa-whatsapp text-brand-green"></i>
+                        <a href="https://wa.me/966537771898" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors" dir="ltr">+966 53 777 1898</a>
+                    </p>
+                    <p class="text-brand-tealDark/80"><a href="mailto:gheenunited@gheene.com" class="hover:text-brand-gold transition-colors">gheenunited@gheene.com</a></p>
+                </div>
+                <div class="space-y-1.5">
+                    <h5 class="text-sm font-bold mb-2 flex items-center gap-2"><i class="fas fa-globe text-brand-gold"></i> الموقع</h5>
+                    <p class="text-brand-tealDark/80"><a href="https://gheene.com/" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors">gheene.com</a></p>
+                    <p class="text-brand-tealDark/60">المملكة العربية السعودية ودول الخليج</p>
+                </div>
+                <div class="space-y-1.5">
+                    <h5 class="text-sm font-bold mb-2 flex items-center gap-2"><i class="fas fa-file-lines text-brand-gold"></i> صلاحية العرض</h5>
+                    <p class="text-brand-tealDark/60 leading-relaxed">
+                        الأسعار سارية <span class="ltr-num">30</span> يومًا من تاريخ الإرسال، وغير شاملة ضريبة القيمة المضافة.
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-brand-tealDark/60">
+                <p>جميع الحقوق محفوظة &copy; 2026 | صُنع بواسطة غين الرقمية</p>
+                <span class="font-medium text-brand-tealDark/70">وكالة تسويق رقمي سعودية متكاملة</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        (function () {
+            var boxes = document.querySelectorAll('.ck');
+            var count = document.getElementById('ckCount');
+            var total = document.getElementById('ckTotal');
+            var bar = document.getElementById('ckBar');
+            var label = document.getElementById('ckLabel');
+            var done = document.getElementById('ckDone');
+
+            total.textContent = boxes.length;
+
+            function update() {
+                var n = 0;
+                boxes.forEach(function (b) { if (b.checked) { n++; } });
+                var pct = boxes.length ? Math.round(n / boxes.length * 100) : 0;
+
+                count.textContent = n;
+                bar.style.width = pct + '%';
+
+                if (n === 0) { label.textContent = 'لم نبدأ بعد'; }
+                else if (pct < 50) { label.textContent = 'بداية جيدة'; }
+                else if (pct < 100) { label.textContent = 'شارفتم على الجاهزية'; }
+                else { label.textContent = 'جاهزون'; }
+
+                done.classList.toggle('hidden', n !== boxes.length);
+            }
+
+            boxes.forEach(function (b) { b.addEventListener('change', update); });
+            update();
+        })();
+    </script>
+
+</body>
+
+</html>
